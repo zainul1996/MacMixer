@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "MacMixer",
+  "version": "0.2.0",
+  "description": "Adjust individual tabs from the MacMixer menu bar app.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvnUEYKuK9AIbI3yODGimIsZhiCwc/eezX5XugyACUbWQaDelX2f6BZltmHe4o6xym/pruHW8kAncPewgWoSFdyEcvGvL/G38WFQLg27/LYTAv/xMY8iEjJ5Krw2j/5L4qtIReYUOJoZWlLdYdzrG72JOcEHC4Ooi94oAIsvVzGcieEXE0CwWqXc1DFzCP2EPbeRGs6Y3GbZPoCAsD9MDLFHeJcswMZLeSMtcmJlz/puMpvSvXdkwDnRwkk622yo4fOv5QYUR2/NL19fVwEoyPT53eQWdQhpsYw6svY8lyAfxb+RhDD4M5vWqqX9vGa8Zy5qhEng2GOT3sDinfKIbgwIDAQAB",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "favicon",
+    "scripting",
+    "nativeMessaging",
+    "alarms",
+    "webNavigation"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "incognito": "not_allowed",
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "MacMixer",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "128": "icon128.png"
+  },
+  "minimum_chrome_version": "120"
+}

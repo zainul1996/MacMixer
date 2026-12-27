@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+directory="${INSTALL_DIR:-$HOME/Applications}"
+app="$directory/MacMixer.app"
+if [[ -e "$app" || -L "$app" ]]; then
+  echo "MacMixer.app already exists there. Quit it and move the old copy to Trash before installing." >&2
+  exit 1
+fi
+Scripts/build Release
+mkdir -p "$directory"
+stage=$(mktemp -d "$directory/.MacMixer.XXXXXX")
+trap 'rm -rf "$stage"' EXIT
+ditto build/Build/Products/Release/MacMixer.app "$stage/MacMixer.app"
+codesign --verify --deep --strict "$stage/MacMixer.app"
+mv -n "$stage/MacMixer.app" "$app"
+test ! -e "$stage/MacMixer.app"
+echo "Installed $app"
+if [[ "${1:-}" != --no-open ]]; then
+  open "$app"
+fi

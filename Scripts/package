@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+Scripts/build Release
+app="$PWD/build/Build/Products/Release/MacMixer.app"
+version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
+archive="$PWD/build/MacMixer-$version.zip"
+ditto -c -k --keepParent --sequesterRsrc "$app" "$archive"
+shasum -a 256 "$archive"

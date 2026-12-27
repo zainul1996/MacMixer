@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MacMixer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f5f5f7, #242426);
+        --text: light-dark(#19191c, #fcfcfd);
+        --sub: light-dark(#626268, #b5b5bb);
+        --panel: light-dark(#fff, #323235);
+        --line: light-dark(#00000014, #ffffff1c);
+        --accent: light-dark(#0066dc, #60acff);
+        --track: light-dark(#d8d8dd, #55555b);
+        --hover: light-dark(#00000009, #ffffff10);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-width: 336px;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          13px/1.4 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        padding: 15px;
+        user-select: none;
+      }
+      header,
+      .row,
+      .footer,
+      .slider {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      header {
+        padding: 0 3px 13px;
+        font-size: 14px;
+        letter-spacing: -0.2px;
+      }
+      strong {
+        font-weight: 600;
+      }
+      #status {
+        margin-left: auto;
+        font-size: 12px;
+        color: var(--sub);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        letter-spacing: 0;
+      }
+      #status::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--sub);
+      }
+      #status.online::before {
+        background: light-dark(#20934a, #41d773);
+      }
+      section {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        background: var(--panel);
+        box-shadow: 0 1px 3px #00000006;
+      }
+      .copy {
+        min-width: 0;
+        flex: 1;
+      }
+      #title,
+      #site {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+      }
+      #site,
+      small,
+      p,
+      .footer {
+        font-size: 12px;
+        color: var(--sub);
+      }
+      #site {
+        margin-top: 1px;
+      }
+      p {
+        margin: 6px 0 0;
+        line-height: 1.48;
+      }
+      button {
+        font: inherit;
+        font-weight: 500;
+        color: inherit;
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: 8px;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button:hover {
+        background: var(--hover);
+      }
+      button:active {
+        opacity: 0.7;
+      }
+      button.wide {
+        display: block;
+        width: 100%;
+        margin-top: 11px;
+        min-height: 32px;
+        background: var(--hover);
+        border: 1px solid var(--line);
+      }
+      button.primary {
+        background: #0069de;
+        color: white;
+      }
+      button.wide:hover {
+        filter: brightness(1.1);
+      }
+      .link {
+        color: var(--accent);
+        font-size: 12px;
+      }
+      .link:hover {
+        background: transparent;
+        text-decoration: underline;
+      }
+      #mute {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--hover);
+      }
+      #mute[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--panel);
+      }
+      svg {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .slider {
+        margin-top: 13px;
+      }
+      #reset {
+        min-width: 40px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--sub);
+      }
+      input {
+        margin: 0;
+        min-width: 0;
+        flex: 1;
+        appearance: none;
+        height: 6px;
+        border-radius: 6px;
+        background: linear-gradient(to right, var(--accent) var(--gain), var(--track) var(--gain));
+      }
+      input::-webkit-slider-thumb {
+        appearance: none;
+        width: 17px;
+        height: 17px;
+        background: white;
+        box-shadow:
+          0 1px 4px #0003,
+          0 0 0 1px #0001;
+        border-radius: 50%;
+      }
+      #permission,
+      #reason {
+        margin-top: 13px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      #temporary {
+        display: block;
+        margin: 10px auto 0;
+      }
+      .footer {
+        justify-content: space-between;
+        padding: 12px 3px 0;
+      }
+      #access {
+        margin-top: 10px;
+      }
+      #feedback {
+        color: var(--text);
+        margin: 10px 3px 0;
+      }
+    </style>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img src="icon32.png" width="22" height="22" alt="" /><strong>MacMixer</strong
+      ><span id="status" role="status">Connecting…</span>
+    </header>
+    <section id="notice" hidden>
+      <strong id="heading"></strong>
+      <p id="detail"></p>
+      <button id="retry" class="wide" hidden>Reconnect</button>
+    </section>
+    <main hidden>
+      <section>
+        <div class="row">
+          <img id="favicon" width="24" height="24" alt="" />
+          <div class="copy"><strong id="title" dir="auto"></strong><span id="site"></span></div>
+          <button id="mute" aria-label="Mute tab">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z" />
+              <path id="waves" d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+              <path id="cross" d="m16 9 6 6m0-6-6 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="slider" hidden>
+          <input aria-label="Tab volume" id="gain" type="range" min="0" max="100" /><button
+            id="reset"
+            title="Reset to 100%"
+          ></button>
+        </div>
+        <div id="permission" hidden>
+          <strong>Control tab volume</strong>
+          <p>Allow MacMixer to adjust audio and video on this site. Mute works without access.</p>
+          <button class="wide primary" id="grant">Allow on this site</button>
+          <button id="temporary" class="link">Just this tab</button>
+        </div>
+        <p id="reason" hidden></p>
+      </section>
+      <div class="footer">
+        <span id="scope"></span
+        ><button class="link" id="manage" aria-expanded="false" aria-controls="access">
+          Manage access
+        </button>
+      </div>
+      <section id="access" hidden>
+        <strong>Automatic volume controls</strong>
+        <p>
+          Allow access to read and change data on all HTTP and HTTPS sites so compatible players get a
+          slider automatically.
+        </p>
+        <button class="wide" id="automatic">Allow all sites</button>
+        <button class="wide" id="remove" hidden>Remove site access</button>
+        <p>Audio stays on your Mac. MacMixer saves no browsing history.</p>
+      </section>
+    </main>
+    <p id="feedback" role="status" hidden></p>
+  </body>
+</html>

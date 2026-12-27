@@ -1,0 +1,46 @@
+#!/bin/bash
+# Generate a cask from the final release archive, without uploading anything.
+set -euo pipefail
+archive="${1:?Pass a signed, notarized and stapled MacMixer release ZIP}"
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+ditto -x -k "$archive" "$stage"
+app="$stage/MacMixer.app"
+info="$app/Contents/Info.plist"
+test "$(plutil -extract CFBundleIdentifier raw "$info")" = org.macmixer.app
+version=$(plutil -extract CFBundleShortVersionString raw "$info")
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+[[ "$(basename "$archive")" == "MacMixer-$version.zip" ]]
+codesign --verify --deep --strict "$app"
+for target in "$app" "$app/Contents/MacOS/MacMixerHost"; do
+  if ! codesign -dv --verbose=4 "$target" 2>&1 | grep '^Authority=Developer ID Application:' >/dev/null; then
+    echo "A Developer ID Application signature is required for both executables." >&2
+    exit 1
+  fi
+done
+xcrun stapler validate "$app" >&2
+spctl --assess --type execute --verbose "$app" >&2
+sha=$(shasum -a 256 "$archive" | awk '{print $1}')
+cat <<CASK
+cask "macmixer" do
+  version "$version"
+  sha256 "$sha"
+
+  url "https://github.com/zainul1996/MacMixer/releases/download/v#{version}/MacMixer-#{version}.zip"
+  name "MacMixer"
+  desc "Menu bar volume mixer for apps and Chrome tabs"
+  homepage "https://github.com/zainul1996/MacMixer"
+
+  depends_on macos: ">= 14.2"
+
+  app "MacMixer.app"
+
+  uninstall quit: "org.macmixer.app"
+
+  zap trash: [
+    "~/Library/Application Support/Google/Chrome/NativeMessagingHosts/org.macmixer.bridge.json",
+    "~/Library/Application Support/MacMixer",
+    "~/Library/Preferences/org.macmixer.app.plist",
+  ]
+end
+CASK

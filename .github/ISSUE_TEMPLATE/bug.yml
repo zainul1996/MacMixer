@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible playback, setup or interface problem
+body:
+  - type: markdown
+    attributes:
+      value: Omit personal information, tab titles, browsing history and recordings. Report security issues privately using the security policy.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include macOS and MacMixer versions, output type and relevant app or Chrome version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Start at low volume. Include the order of playback and output changes.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

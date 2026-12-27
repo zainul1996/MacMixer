@@ -1,0 +1,6 @@
+{
+  "name": "macmixer-tests",
+  "private": true,
+  "scripts": { "test": "node --test Tests/*.test.mjs", "test:browser": "node Tests/browser.mjs" },
+  "devDependencies": { "playwright-core": "1.61.1" }
+}

@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		682C52E31D440DCED023EE2B /* MixerKit in Frameworks */ = {isa = PBXBuildFile; productRef = C4784CFEE03DF3E0D4E44C40 /* MixerKit */; };
+		7C4A012DC9CD7BB462283F33 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07E5FE81A0F76ABE619F0266 /* Preferences.swift */; };
+		8C9BA5A3E435F7D24C9DDB01 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = FC94F170FED18911A1C6DDA1 /* AppIcon.icns */; };
+		A963C529AACE575F3B317232 /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2849851ACE3BAFF19BDB87 /* Panel.swift */; };
+		AB33FA44915C68237A364D5F /* Mixer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE154269D0D690FB8B34EDB /* Mixer.swift */; };
+		AE7CD7BD21062C690DA0ACB3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD579D9104010BA3B9E815FD /* AppDelegate.swift */; };
+		CE28CF242DE6D367C91AC851 /* Chrome in Resources */ = {isa = PBXBuildFile; fileRef = D94451D0BFE13A2BE70E3D74 /* Chrome */; };
+		CF941892BA6291E689985586 /* MixerKit in Frameworks */ = {isa = PBXBuildFile; productRef = BF0F7A2DEC59FF665F91E4D2 /* MixerKit */; };
+		CFD01594319CF992077B2035 /* VolumeStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F581A8E04CA2D025648049 /* VolumeStrip.swift */; };
+		D2B57A8A7CD87ECB9616034C /* OutputPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E61051F76F26312B3E184E4 /* OutputPicker.swift */; };
+		D8E79BE9AEE3C561837C40E0 /* ChromeSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3479E85D2D29E3F761D4092 /* ChromeSetup.swift */; };
+		D9337E6C89FC7E7A6F1C0633 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F5CDCBB5FED61D9DAD99DA /* Diagnostics.swift */; };
+		EF0671D0B4330204B4A69D13 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED3612DDE537D67E5FAFE7D /* main.swift */; };
+		F53C14DC0688D54A9159751A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D25AB8FBBF096B74067B176 /* main.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3DC6F446782FB4894E57A0A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 389623A26815A07376FBB905 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F43B25EC8CE3EACF9287EF86;
+			remoteInfo = MacMixerHost;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		05D022F357E03603030EB589 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		07E5FE81A0F76ABE619F0266 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		0BE154269D0D690FB8B34EDB /* Mixer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mixer.swift; sourceTree = "<group>"; };
+		24F5CDCBB5FED61D9DAD99DA /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
+		4B96649B0253140B0A08AFE4 /* MacMixer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacMixer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5ED3612DDE537D67E5FAFE7D /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		6D25AB8FBBF096B74067B176 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		7E61051F76F26312B3E184E4 /* OutputPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputPicker.swift; sourceTree = "<group>"; };
+		A770F35282ABA231D5D0A03C /* MacMixerHost */ = {isa = PBXFileReference; includeInIndex = 0; path = MacMixerHost; sourceTree = BUILT_PRODUCTS_DIR; };
+		A88998EC2E4042F10E0953E3 /* MixerKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MixerKit; path = Packages/MixerKit; sourceTree = SOURCE_ROOT; };
+		AD579D9104010BA3B9E815FD /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		B1F581A8E04CA2D025648049 /* VolumeStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeStrip.swift; sourceTree = "<group>"; };
+		CF2849851ACE3BAFF19BDB87 /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
+		D94451D0BFE13A2BE70E3D74 /* Chrome */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Chrome; path = Extensions/Chrome; sourceTree = SOURCE_ROOT; };
+		F3479E85D2D29E3F761D4092 /* ChromeSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromeSetup.swift; sourceTree = "<group>"; };
+		FC94F170FED18911A1C6DDA1 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		340CF9C3ACD0BDB593954C9D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				682C52E31D440DCED023EE2B /* MixerKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE78A06C753C56643C2C92E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CF941892BA6291E689985586 /* MixerKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		15CF1236596869C1DC4A6645 = {
+			isa = PBXGroup;
+			children = (
+				D94451D0BFE13A2BE70E3D74 /* Chrome */,
+				6141806AAFE0F559C5B79925 /* App */,
+				61469C440F2976A06618F949 /* Host */,
+				6F21EE49D16717E5D2CC1502 /* Packages */,
+				7E286351CFEB52E97DDE56ED /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6141806AAFE0F559C5B79925 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AD579D9104010BA3B9E815FD /* AppDelegate.swift */,
+				FC94F170FED18911A1C6DDA1 /* AppIcon.icns */,
+				F3479E85D2D29E3F761D4092 /* ChromeSetup.swift */,
+				24F5CDCBB5FED61D9DAD99DA /* Diagnostics.swift */,
+				05D022F357E03603030EB589 /* Info.plist */,
+				6D25AB8FBBF096B74067B176 /* main.swift */,
+				0BE154269D0D690FB8B34EDB /* Mixer.swift */,
+				7E61051F76F26312B3E184E4 /* OutputPicker.swift */,
+				CF2849851ACE3BAFF19BDB87 /* Panel.swift */,
+				07E5FE81A0F76ABE619F0266 /* Preferences.swift */,
+				B1F581A8E04CA2D025648049 /* VolumeStrip.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		61469C440F2976A06618F949 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				5ED3612DDE537D67E5FAFE7D /* main.swift */,
+			);
+			path = Host;
+			sourceTree = "<group>";
+		};
+		6F21EE49D16717E5D2CC1502 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A88998EC2E4042F10E0953E3 /* MixerKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		7E286351CFEB52E97DDE56ED /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4B96649B0253140B0A08AFE4 /* MacMixer.app */,
+				A770F35282ABA231D5D0A03C /* MacMixerHost */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5CBBD2838737178D10825F93 /* MacMixer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 008D7D9D9EDD683900BA356B /* Build configuration list for PBXNativeTarget "MacMixer" */;
+			buildPhases = (
+				F7C3071B85744852F8D26698 /* Sources */,
+				868BB32B383C782265091E01 /* Resources */,
+				340CF9C3ACD0BDB593954C9D /* Frameworks */,
+				DD0B24B1BF275DF92179A51E /* Bundle native messaging host */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EA7E4A0ABC175DB6052D64D2 /* PBXTargetDependency */,
+			);
+			name = MacMixer;
+			packageProductDependencies = (
+				C4784CFEE03DF3E0D4E44C40 /* MixerKit */,
+			);
+			productName = MacMixer;
+			productReference = 4B96649B0253140B0A08AFE4 /* MacMixer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F43B25EC8CE3EACF9287EF86 /* MacMixerHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0FF1956D60935F8542B818B5 /* Build configuration list for PBXNativeTarget "MacMixerHost" */;
+			buildPhases = (
+				73F8BC0DB0DC3CE1B39C2D3D /* Sources */,
+				DE78A06C753C56643C2C92E3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacMixerHost;
+			packageProductDependencies = (
+				BF0F7A2DEC59FF665F91E4D2 /* MixerKit */,
+			);
+			productName = MacMixerHost;
+			productReference = A770F35282ABA231D5D0A03C /* MacMixerHost */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		389623A26815A07376FBB905 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					5CBBD2838737178D10825F93 = {
+						ProvisioningStyle = Manual;
+					};
+					F43B25EC8CE3EACF9287EF86 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = F356E22F677B9A6F1CAC66D7 /* Build configuration list for PBXProject "MacMixer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 15CF1236596869C1DC4A6645;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2974E3DB09B525B719554C4A /* XCLocalSwiftPackageReference "Packages/MixerKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7E286351CFEB52E97DDE56ED /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F43B25EC8CE3EACF9287EF86 /* MacMixerHost */,
+				5CBBD2838737178D10825F93 /* MacMixer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		868BB32B383C782265091E01 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C9BA5A3E435F7D24C9DDB01 /* AppIcon.icns in Resources */,
+				CE28CF242DE6D367C91AC851 /* Chrome in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		DD0B24B1BF275DF92179A51E /* Bundle native messaging host */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/MacMixerHost",
+			);
+			name = "Bundle native messaging host";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_FOLDER_PATH)/MacMixerHost",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/cp -f \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		73F8BC0DB0DC3CE1B39C2D3D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF0671D0B4330204B4A69D13 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F7C3071B85744852F8D26698 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AE7CD7BD21062C690DA0ACB3 /* AppDelegate.swift in Sources */,
+				D8E79BE9AEE3C561837C40E0 /* ChromeSetup.swift in Sources */,
+				D9337E6C89FC7E7A6F1C0633 /* Diagnostics.swift in Sources */,
+				AB33FA44915C68237A364D5F /* Mixer.swift in Sources */,
+				D2B57A8A7CD87ECB9616034C /* OutputPicker.swift in Sources */,
+				A963C529AACE575F3B317232 /* Panel.swift in Sources */,
+				7C4A012DC9CD7BB462283F33 /* Preferences.swift in Sources */,
+				CFD01594319CF992077B2035 /* VolumeStrip.swift in Sources */,
+				F53C14DC0688D54A9159751A /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EA7E4A0ABC175DB6052D64D2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F43B25EC8CE3EACF9287EF86 /* MacMixerHost */;
+			targetProxy = 3DC6F446782FB4894E57A0A9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		03049CA871E5751FD42209B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.macmixer.bridge;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		268E551A5A409656EDE2249A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.2;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		56708DC60850CC0509FDE324 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.2;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5827582F99A2F7CAA6D42262 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.macmixer.bridge;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		C0CC448172A1292EF36392BD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.macmixer.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		DF2AE1FE598EB150D590D817 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.macmixer.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		008D7D9D9EDD683900BA356B /* Build configuration list for PBXNativeTarget "MacMixer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF2AE1FE598EB150D590D817 /* Debug */,
+				C0CC448172A1292EF36392BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		0FF1956D60935F8542B818B5 /* Build configuration list for PBXNativeTarget "MacMixerHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03049CA871E5751FD42209B7 /* Debug */,
+				5827582F99A2F7CAA6D42262 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F356E22F677B9A6F1CAC66D7 /* Build configuration list for PBXProject "MacMixer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				56708DC60850CC0509FDE324 /* Debug */,
+				268E551A5A409656EDE2249A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2974E3DB09B525B719554C4A /* XCLocalSwiftPackageReference "Packages/MixerKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MixerKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BF0F7A2DEC59FF665F91E4D2 /* MixerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MixerKit;
+		};
+		C4784CFEE03DF3E0D4E44C40 /* MixerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MixerKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 389623A26815A07376FBB905 /* Project object */;
+}

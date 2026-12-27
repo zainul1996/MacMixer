@@ -1,0 +1,61 @@
+name: MacMixer
+options:
+  deploymentTarget:
+    macOS: "14.2"
+packages:
+  MixerKit:
+    path: Packages/MixerKit
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    ENABLE_HARDENED_RUNTIME: YES
+    CURRENT_PROJECT_VERSION: 3
+    MARKETING_VERSION: "0.2.0"
+targets:
+  MacMixerHost:
+    type: tool
+    platform: macOS
+    sources: [Host]
+    dependencies:
+      - package: MixerKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.macmixer.bridge
+        SKIP_INSTALL: YES
+  MacMixer:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - path: Extensions/Chrome
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: MixerKit
+      - target: MacMixerHost
+        embed: false
+        link: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.macmixer.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_FILE: App/Info.plist
+    postBuildScripts:
+      - name: Bundle native messaging host
+        inputFiles:
+          - "$(BUILT_PRODUCTS_DIR)/MacMixerHost"
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(EXECUTABLE_FOLDER_PATH)/MacMixerHost"
+        script: |
+          /bin/cp -f "$SCRIPT_INPUT_FILE_0" "$SCRIPT_OUTPUT_FILE_0"
+schemes:
+  MacMixer:
+    build:
+      targets:
+        MacMixer: all
+    run:
+      config: Debug

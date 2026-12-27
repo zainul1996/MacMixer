@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+config="${1:-Debug}"
+xcodebuild -quiet -project MacMixer.xcodeproj -scheme MacMixer -configuration "$config" \
+  -derivedDataPath "$PWD/build" -destination 'generic/platform=macOS' build
+app="$PWD/build/Build/Products/$config/MacMixer.app"
+test -x "$app/Contents/MacOS/MacMixerHost"
+test -f "$app/Contents/Resources/Chrome/manifest.json"
+plutil -extract NSAudioCaptureUsageDescription raw "$app/Contents/Info.plist" >/dev/null
+codesign --verify --deep --strict "$app"
+echo "$app"

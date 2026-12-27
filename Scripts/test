@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+swift test --package-path Packages/MixerKit
+node --test Tests/*.test.mjs
+Scripts/build
+if [[ "${1:-}" == "--browser" ]]; then
+  node Tests/browser.mjs
+  node Tests/integration.mjs
+fi
