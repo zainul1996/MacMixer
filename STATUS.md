@@ -37,7 +37,7 @@ Local test environment included an Apple Silicon MacBook Pro, macOS 27.0.1, buil
 | Chrome media tests | Passed for two same-origin documents, multiple elements, replacement, external volume edits and disconnect restoration. |
 | Isolated browser integration | Passed on two local video pages, including popup slider, reset, mute without permission and closed-tab recovery. Earlier 0.1.1 checks also covered public MDN video pages. The local fixture also passed favicon retrieval and conversion. Tested connection, paused-player fallback, volume properties, second-tab isolation, stale command, unmute, focus and app termination. The harness grants the test origin in a disposable copy and invokes the worker command handler. |
 | Native panel | Opened on the test Mac. Rendered both appearances against real system state. Screenshots remain outside the source tree. |
-| Local installation | Passed in a temporary directory. Duplicate install refused. The cask generator rejected the ad-hoc archive without producing a cask. |
+| Local installation | Passed in a temporary directory. Duplicate install refused. Login item removal verified with the app’s --disable-login option. The cask generator rejected the ad-hoc archive without producing a cask. |
 | Output picker | Built-in and HDMI devices discovered. Default matched the selection in both appearances. Read-only test. |
 | 0.1.1 idle Release sample | Four process samples over 12 seconds showed 0.1–0.3% CPU and about 55 MiB resident memory with mixing disabled. This is a short baseline. |
 
@@ -49,7 +49,6 @@ Local test environment included an Apple Silicon MacBook Pro, macOS 27.0.1, buil
 - Tab volume depends on the player. Web Audio, protected players, inaccessible frames, shared site preferences and live calls can limit control. Chrome’s native tab mute is independent of page volume. Advanced tab capture is outside this preview.
 - Site grants cover the scheme and hostname across ports. Temporary access ends when the document or connection ends. Player changes are per page. Browser restarts may need a reconnect interval or a click on the extension. Another mixer can interfere with Core Audio taps.
 - Microphone controls, app-specific routing and other browser integrations are deferred.
-
 - The picker controls the default output only. It cannot pair disconnected hardware. Renamed Bluetooth devices may get generic icons.
 
 ## Outstanding verification

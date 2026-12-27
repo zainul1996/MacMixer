@@ -41,7 +41,7 @@ The extension uses its public manifest key to keep the unpacked ID stable, `cabg
 
 To remove integration, remove the extension in Chrome and choose **Settings → Remove Chrome helper** in MacMixer. Removing registration prevents new connections. Close an existing connection by quitting MacMixer. Terminal equivalents are `Scripts/install-host` and `Scripts/uninstall-host`, each optionally accepting an absolute app bundle path.
 
-To uninstall, disable launch at login if enabled, remove the Chrome integration, quit MacMixer and move the app to Trash. The unpacked folder can then be removed. macOS manages system audio permissions separately.
+To uninstall, disable launch at login if enabled, remove the Chrome integration, quit MacMixer and move the app to Trash. The unpacked folder can then be removed. macOS manages system audio permissions separately. If the menu bar item is inaccessible, run `~/Applications/MacMixer.app/Contents/MacOS/MacMixer --disable-login` before removing the app.
 
 ## Development
 
