@@ -1,0 +1,21 @@
+#!/bin/bash
+# Build all native and Chrome icon sizes from the same transparent, square master.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+iconset="$tmp/AppIcon.iconset"
+mkdir "$iconset"
+for size in 16 32 128 256 512; do
+  for scale in 1 2; do
+    pixels=$((size * scale))
+    suffix=""
+    if [[ $scale -eq 2 ]]; then suffix="@2x"; fi
+    png="$iconset/icon_${size}x${size}${suffix}.png"
+    sips -z "$pixels" "$pixels" Docs/Images/MacMixer.png --out "$png" >/dev/null
+    if [[ $scale -eq 1 && $size -le 128 ]]; then
+      cp "$png" "Extensions/Chrome/icon${size}.png"
+    fi
+  done
+done
+iconutil -c icns "$iconset" -o App/AppIcon.icns

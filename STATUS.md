@@ -4,6 +4,7 @@ The playback-only build is ready for a supervised listening test. **Audible play
 
 ## Changes in 0.2.0
 
+- A shared fader icon identifies the app and Chrome extension. The menu bar uses a monochrome template.
 - The output picker lists connected, visible, default-capable devices with transport labels and product icons. Selection is confirmed by reading back the macOS default UID. The picker offers Bluetooth Settings for pairing.
 - Transient process and device read failures trigger a retry. Stale controls are disabled while the route is uncertain. The mixer rechecks device identity before creating taps and writing hardware levels.
 - Exact percentage editing, double-click app and tab reset, solo, context menus and input peak indicators on controlled channels.
@@ -34,9 +35,10 @@ Local test environment included an Apple Silicon MacBook Pro, macOS 27.0.1, buil
 | Debug and Release builds | Passed. Local signature, usage description, bundled host and extension checked. Release app and helper contain arm64 and x86_64. |
 | Swift tests | 18 passed. Output discovery, transition timeout, transport icons, failed reads, independent render states and mono downmix. Extension staging, removed apps, icon bounds, gain ramp, mute, priority, expiry, helper association, missing output, message validation, rejected peer, authenticated socket round trip, isolated install and removal. |
 | Node tests | 4 passed. Popup targeting and temporary access using stubbed browser APIs. Site-specific revocation, extension identity, permissions, private and restricted tabs, stale document and session checks. |
+| Browser startup | One early CI run timed out opening the popup. Subsequent runs passed. The test now waits for the native socket and reports unexpected popup states. |
 | Chrome media tests | Passed for two same-origin documents, multiple elements, replacement, external volume edits and disconnect restoration. |
 | Isolated browser integration | Passed on two local video pages, including popup slider, reset, mute without permission and closed-tab recovery. Earlier 0.1.1 checks also covered public MDN video pages. The local fixture also passed favicon retrieval and conversion. Tested connection, paused-player fallback, volume properties, second-tab isolation, stale command, unmute, focus and app termination. The harness grants the test origin in a disposable copy and invokes the worker command handler. |
-| Native panel | Opened on the test Mac. Rendered both appearances against real system state. Screenshots remain outside the source tree. |
+| Native panel | Opened on the test Mac. Rendered both appearances against real system state. The README includes light and dark captures without tab titles. |
 | Local installation | Passed in a temporary directory. Duplicate install refused. Login item removal verified with the app’s --disable-login option. The cask generator rejected the ad-hoc archive without producing a cask. |
 | Output picker | Built-in and HDMI devices discovered. Default matched the selection in both appearances. Read-only test. |
 | 0.1.1 idle Release sample | Four process samples over 12 seconds showed 0.1–0.3% CPU and about 55 MiB resident memory with mixing disabled. This is a short baseline. |

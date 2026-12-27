@@ -2,7 +2,7 @@ import { chromium } from "playwright-core";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { spawn } from "node:child_process";
-import { readFile, writeFile, mkdir, mkdtemp, cp, rm, appendFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, mkdtemp, cp, rm, appendFile, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import assert from "node:assert/strict";
@@ -71,7 +71,11 @@ try {
     }),
   );
   child = spawn(join(app, "MacOS/MacMixer"), ["-mixing", "NO"], { stdio: "ignore" });
-  await delay(800);
+  const socketPath = join(tmpdir(), "org.macmixer.sock");
+  await until(async () => {
+    if (child.exitCode !== null) throw Error("MacMixer exited during startup");
+    return (await stat(socketPath).catch(() => null))?.isSocket();
+  }, "native bridge socket");
   context = await chromium.launchPersistentContext(profile, {
     executablePath: process.env.CHROME_BIN || chromium.executablePath(),
     headless: true,
@@ -133,7 +137,16 @@ try {
     const open = async (tabId) => {
       const token = await worker.evaluate((id) => testBridge.token(id), tabId);
       await popup.goto("chrome-extension://" + id + "/popup.html?tab=" + tabId + "&token=" + token);
-      await popup.locator("main").waitFor({ timeout: 5000 });
+      await popup.locator("main:visible, #notice:visible").first().waitFor({ timeout: 12000 });
+      if (await popup.locator("#notice").isVisible()) {
+        const connected = await worker.evaluate(() => testBridge.connected());
+        throw Error(
+          "Unexpected popup state: " +
+            (await popup.locator("#heading").textContent()) +
+            ", native connection: " +
+            connected,
+        );
+      }
     };
     const capture = async (name) => {
       if (!process.env.MACMIXER_PREVIEWS) return;

@@ -11,9 +11,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var key: EventHotKeyRef?
     private var handler: EventHandlerRef?
 
+    // Keep the three faders recognizable at menu bar size and let macOS handle contrast.
+    private static let menuIcon: NSImage = {
+        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+            NSColor.black.setFill()
+            for (x, y): (CGFloat, CGFloat) in [(3, 11), (9, 5), (15, 12)] {
+                NSBezierPath(
+                    roundedRect: NSRect(x: x - 0.75, y: 1.5, width: 1.5, height: y - 4), xRadius: 0.75,
+                    yRadius: 0.75
+                ).fill()
+                NSBezierPath(
+                    roundedRect: NSRect(x: x - 0.75, y: y + 2.5, width: 1.5, height: 14 - y), xRadius: 0.75,
+                    yRadius: 0.75
+                ).fill()
+                NSBezierPath(
+                    roundedRect: NSRect(x: x - 2.5, y: y - 1.5, width: 5, height: 3), xRadius: 1, yRadius: 1
+                ).fill()
+            }
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "MacMixer"
+        return image
+    }()
+
     func applicationDidFinishLaunching(_ notification: Notification) {
-        status.button?.image = NSImage(
-            systemSymbolName: "slider.vertical.3", accessibilityDescription: "MacMixer")
+        status.button?.image = Self.menuIcon
         status.button?.target = self
         status.button?.action = #selector(toggle)
         status.button?.toolTip = "MacMixer"
